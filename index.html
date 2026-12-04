@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>录取捷报</title>
+<style>
+:root{--bg:#f1f3f6;--card:#fff;--tx:#2A3F54;--mu:#5f6b79;--ac:#2A3F54;--ac2:#2A3F54;--lb:#7BAFD4;--bd:#BCC2CC;--warn:#fff3cd;--warnt:#7a5b00;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17212c;--card:#223244;--tx:#eef2f6;--mu:#a7b3c0;--ac:#7BAFD4;--ac2:#7BAFD4;--lb:#7BAFD4;--bd:#3a4d62;--warn:#3d3414;--warnt:#ffd666;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17212c;--card:#223244;--tx:#eef2f6;--mu:#a7b3c0;--ac:#7BAFD4;--ac2:#7BAFD4;--lb:#7BAFD4;--bd:#3a4d62;--warn:#3d3414;--warnt:#ffd666;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.5}
+.w{max-width:720px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:24px;margin:0}
+.upd{color:var(--mu);font-size:13px;margin:4px 0 16px}
+.hero{background:#2A3F54;border:1px solid var(--lb);color:#fff;border-radius:16px;padding:20px;text-align:center}
+.hero b{font-size:56px;line-height:1.1;display:block}
+.hero span{font-size:14px;opacity:.9}
+.cam{margin-top:12px;border:2px solid var(--lb);background:var(--card);border-radius:16px;padding:14px 16px}
+.cam h3{margin:0 0 4px;font-size:16px;color:var(--ac2)}
+.cam p{margin:0;font-size:14px}
+h2{font-size:17px;margin:24px 0 8px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.k{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;text-align:center}
+.k b{font-size:28px;display:block}.k span{font-size:13px;color:var(--mu)}
+details{background:var(--card);border:1px solid var(--bd);border-radius:12px;margin-bottom:8px}
+summary{cursor:pointer;padding:12px 14px;display:flex;justify-content:space-between;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary i{font-style:normal;color:var(--ac);white-space:nowrap;margin-left:10px;flex:none}
+details ul{margin:0;padding:0 14px 12px 32px;font-size:14px;color:var(--mu)}
+.tag{display:inline-block;background:var(--lb);color:#2A3F54;font-size:10px;font-weight:700;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.dup{background:var(--warn);color:var(--warnt);border-radius:4px;padding:0 4px}
+.m{display:flex;flex-wrap:wrap;gap:6px}
+.m span{background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:3px 10px;font-size:13px}
+.iv{margin-top:10px;padding-top:10px;border-top:1px solid var(--bd)}.ivh{font-weight:600;display:flex;justify-content:space-between;align-items:center}.ivn{color:var(--ac);font-size:14px}.iv ul{margin:6px 0 0;padding-left:22px;font-size:14px}.iv .rk{margin-left:0}
+.en{display:block;font-weight:400;font-size:12px;color:var(--mu)}.rk{font-size:12px;font-weight:600;color:var(--ac2);margin-left:6px;white-space:nowrap}
+#warn{display:none;background:var(--warn);color:var(--warnt);border-radius:12px;padding:10px 14px;font-size:13px;margin-bottom:12px}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>🏆 录取捷报</h1>
+<div class="upd" id="upd"></div>
+<div id="warn"></div>
+<div class="hero"><b id="total">0</b><span>枚正式录取</span></div>
+<div class="cam" id="cam"></div>
+<div class="row2" style="margin-top:12px" id="countries"></div>
+<h2>各校录取</h2>
+<div id="schools"></div>
+<h2>📚 涵盖专业</h2>
+<div class="m" id="majors"></div>
+<p class="upd" style="margin-top:24px">排名来源：QS 世界大学排名 2027（2026年6月发布）；美国院校采用 U.S. News 2027 全美综合性大学排名。瑞士两所酒店管理院校采用 QS 世界大学学科排名（酒店与休闲管理）。</p>
+</div>
+<script>
+/* ===== 每天只改这里 =====
+   新增录取：在 OFFERS 末尾加一行 ["编号","学校","国家","专业(可空)","日期YYYY-MM-DD(可空)"]
+   编号不能重复。不要写学生姓名。总数、小计、日期全部自动计算。 */
+var OFFERS=[];
+(function(){
+ var seed=[["墨尔本大学","澳大利亚",7],["悉尼大学","澳大利亚",3],["蒙纳士大学","澳大利亚",2],
+  ["伦敦国王学院","英国",4],["曼彻斯特大学","英国",3],["伯明翰大学","英国",3],["利兹大学","英国",2],["谢菲尔德大学","英国",1]];
+ var n=0;seed.forEach(function(s){for(var i=0;i<s[2];i++){n++;OFFERS.push([("00"+n).slice(-3),s[0],s[1],"",""]);}});
+})();
+var FILL={"001":"生物医学学士","002":"商科学士","003":"商科学士","004":"商科学士","005":"商科学士","006":"理科学士","007":"文学学士","013":"心理学","014":"物理","015":"数字媒体与文化","016":"经济学","017":"经济学","018":"管理学（国际商务经济方向）","019":"机械工程","023":"数字媒体","024":"数据科学","008":"商学学士","009":"理学学士","010":"工程学荣誉学士（电子工程）","011":"工程学学士","012":"文学学士","020":"生物医学科学","021":"数字媒体与传播","022":"数学、统计与数据科学","025":"数据科学"};
+OFFERS.forEach(function(o){if(FILL[o[0]]){o[3]=FILL[o[0]];if(o[3]==="商科学士")o[6]="ok"}});
+OFFERS.push(["026","曼彻斯特大学","英国","社会学","2026-11-18"]);
+OFFERS.push(["027","曼彻斯特大学","英国","管理学","2026-11-19"]);
+OFFERS.push(["028","瑞士酒店管理学院","瑞士","酒店管理","2026-11-20","","ok"]);
+OFFERS.push(["029","瑞士酒店管理学院","瑞士","酒店管理","2026-11-20","","ok"]);
+OFFERS.push(["030","瑞士酒店管理学院","瑞士","酒店管理","2026-11-20","","ok"]);
+OFFERS.push(["031","瑞士恺撒里兹酒店管理大学","瑞士","酒店商业管理","2026-11-20"]);
+OFFERS.push(["032","利兹大学","英国","生物医学","2026-11-20"]);
+OFFERS.push(["034","澳大利亚国立大学","澳大利亚","经济学学士","2026-11-18"]);
+OFFERS.push(["035","墨尔本大学","澳大利亚","商学学士",""]);
+OFFERS.push(["036","悉尼大学","澳大利亚","理学学士、动物与兽医生物科学学士（双专业）",""]);
+OFFERS.push(["037","布里斯托大学","英国","数据科学",""]);
+OFFERS.push(["038","宾夕法尼亚州立大学","美国","商业分析与信息系统",""]);
+OFFERS.push(["048","曼彻斯特大学","英国","数学与统计学","2026-12-04","","ok"]);
+OFFERS.push(["045","爱丁堡大学","英国","商业管理","2026-12-04"]);
+OFFERS.push(["046","伦敦国王学院","英国","通用工程","2026-12-04"]);
+OFFERS.push(["047","杜伦大学","英国","商业管理","2026-12-04"]);
+OFFERS.push(["044","曼彻斯特大学","英国","数学与统计学","2026-12-02"]);
+OFFERS.push(["043","墨尔本大学","澳大利亚","理学学士","2026-12-01"]);
+OFFERS.push(["042","利兹大学","英国","机械工程","2026-11-30"]);
+OFFERS.push(["041","曼彻斯特大学","英国","生物医学","2026-11-27"]);
+OFFERS.push(["040","伦敦玛丽女王大学","英国","机械工程","2026-11-26"]);
+OFFERS.push(["039","伦敦大学学院","英国","实验语言学与语言学（双专业）","2026-11-25","无条件"]);
+OFFERS.push(["033","悉尼大学","澳大利亚","高级计算学士与数学科学学士","2026-11-20"]);
+/* 面试邀请（不计入正式录取） */
+var INTERVIEWS=[["剑桥大学","英国","语言学","2026-11-18"],["帝国理工学院","英国","地球物理","2026-11-19"],["剑桥大学","英国","工程","2026-11-20"],["剑桥大学","英国","计算机","2026-11-25"]];
+/* 已有但尚未对应到具体学校的专业（对应后可删掉，改写进上面的行） */
+var EXTRA_MAJORS=["生物医学学士","商科学士","工程学学士","商学学士","理科学士","心理学","物理","数字媒体","理学学士","数据科学","经济学","数字媒体与文化","管理学（国际商务经济方向）","生物医学科学","文学学士","数字媒体与传播","工程学荣誉学士（电子工程）","数学","统计与数据科学","机械工程","商业分析与信息系统","理学学士、动物与兽医生物科学学士（双专业）"];
+
+var INFO={"爱丁堡大学":["The University of Edinburgh","QS 35"],"杜伦大学":["Durham University","QS 85"],"伦敦玛丽女王大学":["Queen Mary University of London","QS 103"],"伦敦大学学院":["University College London (UCL)","QS =8"],"墨尔本大学":["The University of Melbourne","QS =22"],"悉尼大学":["The University of Sydney","QS 28"],"蒙纳士大学":["Monash University","QS 31"],"澳大利亚国立大学":["Australian National University","QS 29"],"曼彻斯特大学":["The University of Manchester","QS =40"],"伦敦国王学院":["King's College London","QS 37"],"伯明翰大学":["University of Birmingham","QS =68"],"利兹大学":["University of Leeds","QS =77"],"谢菲尔德大学":["University of Sheffield","QS =82"],"布里斯托大学":["University of Bristol","QS 57"],"瑞士酒店管理学院":["Swiss Hotel Management School (SHMS)","QS 酒店管理学科 #4"],"瑞士恺撒里兹酒店管理大学":["Cesar Ritz Colleges Switzerland","QS 酒店管理学科 #5"],"宾夕法尼亚州立大学":["The Pennsylvania State University","U.S. News #55"],"剑桥大学":["University of Cambridge","QS 6"],"帝国理工学院":["Imperial College London","QS 2"]};
+var CO=["英国","澳大利亚","瑞士","美国"],lastC="";
+function rk(s){var i=INFO[s],m=i&&/\d+/.exec(i[1]);return m?+m[0]:9999}
+function lab(s,inl){var i=INFO[s];if(!i)return esc(s);
+ if(inl)return esc(s)+"（"+esc(i[0])+(i[1]?"，"+esc(i[1]):"")+"）";
+ return esc(s)+'<span class="en">'+esc(i[0])+(i[1]?'<b class="rk">'+esc(i[1])+'</b>':"")+'</span>'}
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+var ids={},dupIds=[],pairs={},dupPairs={},latest="";
+OFFERS.forEach(function(o){
+ if(ids[o[0]])dupIds.push(o[0]);ids[o[0]]=1;
+ if(o[3]&&o[6]!=="ok"){var k=o[1]+"|"+o[3];if(pairs[k])dupPairs[k]=1;pairs[k]=1}
+ if(o[4]&&o[4]>latest)latest=o[4];
+});
+INTERVIEWS.forEach(function(v){if(v[3]>latest)latest=v[3]});
+function isNew(d){if(!d||!latest)return false;return d===latest}
+function md(d){var p=d.split("-");return +p[1]+"月"+ +p[2]+"日"}
+
+$("upd").textContent=latest?"最后更新："+md(latest):"";
+$("total").textContent=OFFERS.length;
+var w=[];
+if(dupIds.length)w.push("编号重复："+dupIds.join("、")+"，请检查是否重复录入。");
+var dp=Object.keys(dupPairs);
+if(dp.length)w.push("同校同专业出现多次："+dp.map(function(k){return k.replace("|"," · ")}).join("；")+"，请确认是不是同一枚。");
+if(w.length){$("warn").style.display="block";$("warn").innerHTML="⚠️ "+w.map(esc).join("<br>")}
+
+var g={},go=[];INTERVIEWS.forEach(function(v){if(!g[v[0]]){g[v[0]]={c:v[1],r:[]};go.push(v[0])}g[v[0]].r.push(v)});
+var FL0={"英国":"🇬🇧","澳大利亚":"🇦🇺","美国":"🇺🇸","瑞士":"🇨🇭"};
+$("cam").innerHTML="<h3>🎯 重磅面试邀请（"+INTERVIEWS.length+" 份，不计入录取总数）</h3>"+go.map(function(s){var i=INFO[s]||["",""],G=g[s];
+ return '<div class="iv"><div class="ivh"><span>'+(FL0[G.c]||"")+" "+esc(s)+'</span><span class="ivn">'+G.r.length+' 份</span></div><span class="en">'+esc(i[0])+'</span>'+(i[1]?'<span class="en"><b class="rk">'+esc(i[1])+'</b></span>':"")+'<ul>'+G.r.map(function(v){return "<li>"+esc(v[2])+(isNew(v[3])?'<span class="tag">NEW</span>':"")+"</li>"}).join("")+"</ul></div>"}).join("");
+
+var byC={},byS={};
+OFFERS.forEach(function(o){
+ byC[o[2]]=(byC[o[2]]||0)+1;
+ (byS[o[1]]=byS[o[1]]||{c:o[2],rows:[]}).rows.push(o);
+});
+var flag={"英国":"🇬🇧","澳大利亚":"🇦🇺","瑞士":"🇨🇭","美国":"🇺🇸"};
+$("countries").innerHTML=Object.keys(byC).map(function(c){
+ return '<div class="k"><b>'+byC[c]+'</b><span>'+(flag[c]||"")+" "+esc(c)+"</span></div>";
+}).join("");
+
+$("schools").innerHTML=Object.keys(byS).sort(function(a,b){var A=byS[a].c,B=byS[b].c;if(A!==B)return CO.indexOf(A)-CO.indexOf(B);return rk(a)-rk(b)}).map(function(s){
+ var r=byS[s].rows,hd="";if(byS[s].c!==lastC){lastC=byS[s].c;hd='<div class="upd" style="margin:14px 0 6px;font-weight:600">'+(flag[lastC]||"")+" "+esc(lastC)+" · "+byC[lastC]+" 枚</div>"}
+ var li=r.map(function(o){
+  var pk=o[1]+"|"+o[3],d=o[3]&&dupPairs[pk];
+  return "<li>"+(o[3]?(d?'<span class="dup">'+esc(o[3])+"</span>":esc(o[3])):"专业待补充")+(o[5]?'<span class="tag" style="background:#BCC2CC">'+esc(o[5])+'</span>':"")+(isNew(o[4])?'<span class="tag">NEW</span>':"")+"</li>";
+ }).join("");
+ return hd+"<details><summary><span>"+(flag[byS[s].c]||"")+" "+lab(s)+"</span><i>"+r.length+" 枚</i></summary><ul>"+li+"</ul></details>";
+}).join("");
+
+var ms={};
+OFFERS.forEach(function(o){if(o[3])ms[o[3]]=1});
+EXTRA_MAJORS.forEach(function(m){ms[m]=1});
+$("majors").innerHTML=Object.keys(ms).map(function(m){return "<span>"+esc(m)+"</span>"}).join("");
+</script>
+</body>
+</html>
