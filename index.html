@@ -77,6 +77,8 @@ OFFERS.push(["035","墨尔本大学","澳大利亚","商学学士",""]);
 OFFERS.push(["036","悉尼大学","澳大利亚","理学学士、动物与兽医生物科学学士（双专业）",""]);
 OFFERS.push(["037","布里斯托大学","英国","数据科学",""]);
 OFFERS.push(["038","宾夕法尼亚州立大学","美国","商业分析与信息系统",""]);
+OFFERS.push(["049","爱丁堡大学","英国","心理学","2026-12-08"]);
+OFFERS.push(["050","悉尼大学","澳大利亚","工程学荣誉学士（电子工程）","2026-12-08","","ok"]);
 OFFERS.push(["048","曼彻斯特大学","英国","数学与统计学","2026-12-04","","ok"]);
 OFFERS.push(["045","爱丁堡大学","英国","商业管理","2026-12-04"]);
 OFFERS.push(["046","伦敦国王学院","英国","通用工程","2026-12-04"]);
@@ -89,11 +91,11 @@ OFFERS.push(["040","伦敦玛丽女王大学","英国","机械工程","2026-11-2
 OFFERS.push(["039","伦敦大学学院","英国","实验语言学与语言学（双专业）","2026-11-25","无条件"]);
 OFFERS.push(["033","悉尼大学","澳大利亚","高级计算学士与数学科学学士","2026-11-20"]);
 /* 面试邀请（不计入正式录取） */
-var INTERVIEWS=[["剑桥大学","英国","语言学","2026-11-18"],["帝国理工学院","英国","地球物理","2026-11-19"],["剑桥大学","英国","工程","2026-11-20"],["剑桥大学","英国","计算机","2026-11-25"]];
+var INTERVIEWS=[["剑桥大学","英国","语言学","2026-11-18"],["帝国理工学院","英国","地球物理","2026-11-19"],["剑桥大学","英国","工程","2026-11-20"],["剑桥大学","英国","计算机","2026-11-25"],["牛津大学","英国","物理","2026-12-04"]];
 /* 已有但尚未对应到具体学校的专业（对应后可删掉，改写进上面的行） */
 var EXTRA_MAJORS=["生物医学学士","商科学士","工程学学士","商学学士","理科学士","心理学","物理","数字媒体","理学学士","数据科学","经济学","数字媒体与文化","管理学（国际商务经济方向）","生物医学科学","文学学士","数字媒体与传播","工程学荣誉学士（电子工程）","数学","统计与数据科学","机械工程","商业分析与信息系统","理学学士、动物与兽医生物科学学士（双专业）"];
 
-var INFO={"爱丁堡大学":["The University of Edinburgh","QS 35"],"杜伦大学":["Durham University","QS 85"],"伦敦玛丽女王大学":["Queen Mary University of London","QS 103"],"伦敦大学学院":["University College London (UCL)","QS =8"],"墨尔本大学":["The University of Melbourne","QS =22"],"悉尼大学":["The University of Sydney","QS 28"],"蒙纳士大学":["Monash University","QS 31"],"澳大利亚国立大学":["Australian National University","QS 29"],"曼彻斯特大学":["The University of Manchester","QS =40"],"伦敦国王学院":["King's College London","QS 37"],"伯明翰大学":["University of Birmingham","QS =68"],"利兹大学":["University of Leeds","QS =77"],"谢菲尔德大学":["University of Sheffield","QS =82"],"布里斯托大学":["University of Bristol","QS 57"],"瑞士酒店管理学院":["Swiss Hotel Management School (SHMS)","QS 酒店管理学科 #4"],"瑞士恺撒里兹酒店管理大学":["Cesar Ritz Colleges Switzerland","QS 酒店管理学科 #5"],"宾夕法尼亚州立大学":["The Pennsylvania State University","U.S. News #55"],"剑桥大学":["University of Cambridge","QS 6"],"帝国理工学院":["Imperial College London","QS 2"]};
+var INFO={"牛津大学":["University of Oxford","QS 4"],"爱丁堡大学":["The University of Edinburgh","QS 35"],"杜伦大学":["Durham University","QS 85"],"伦敦玛丽女王大学":["Queen Mary University of London","QS 103"],"伦敦大学学院":["University College London (UCL)","QS =8"],"墨尔本大学":["The University of Melbourne","QS =22"],"悉尼大学":["The University of Sydney","QS 28"],"蒙纳士大学":["Monash University","QS 31"],"澳大利亚国立大学":["Australian National University","QS 29"],"曼彻斯特大学":["The University of Manchester","QS =40"],"伦敦国王学院":["King's College London","QS 37"],"伯明翰大学":["University of Birmingham","QS =68"],"利兹大学":["University of Leeds","QS =77"],"谢菲尔德大学":["University of Sheffield","QS =82"],"布里斯托大学":["University of Bristol","QS 57"],"瑞士酒店管理学院":["Swiss Hotel Management School (SHMS)","QS 酒店管理学科 #4"],"瑞士恺撒里兹酒店管理大学":["Cesar Ritz Colleges Switzerland","QS 酒店管理学科 #5"],"宾夕法尼亚州立大学":["The Pennsylvania State University","U.S. News #55"],"剑桥大学":["University of Cambridge","QS 6"],"帝国理工学院":["Imperial College London","QS =2"]};
 var CO=["英国","澳大利亚","瑞士","美国"],lastC="";
 function rk(s){var i=INFO[s],m=i&&/\d+/.exec(i[1]);return m?+m[0]:9999}
 function lab(s,inl){var i=INFO[s];if(!i)return esc(s);
