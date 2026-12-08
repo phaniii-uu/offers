@@ -24,6 +24,7 @@ h1{font-size:24px;margin:0}
 h2{font-size:17px;margin:24px 0 8px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .k{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;text-align:center}
+.k{cursor:pointer}.k small{display:block;font-size:11px;color:var(--lb);margin-top:2px}.k:active{opacity:.7}
 .k b{font-size:28px;display:block}.k span{font-size:13px;color:var(--mu)}
 details{background:var(--card);border:1px solid var(--bd);border-radius:12px;margin-bottom:8px}
 summary{cursor:pointer;padding:12px 14px;display:flex;justify-content:space-between;font-weight:600;list-style:none}
@@ -132,19 +133,20 @@ OFFERS.forEach(function(o){
  (byS[o[1]]=byS[o[1]]||{c:o[2],rows:[]}).rows.push(o);
 });
 var flag={"英国":"🇬🇧","澳大利亚":"🇦🇺","瑞士":"🇨🇭","美国":"🇺🇸"};
-$("countries").innerHTML=Object.keys(byC).map(function(c){
- return '<div class="k"><b>'+byC[c]+'</b><span>'+(flag[c]||"")+" "+esc(c)+"</span></div>";
+$("countries").innerHTML=Object.keys(byC).sort(function(a,b){return CO.indexOf(a)-CO.indexOf(b)}).map(function(c){
+ return '<div class="k" data-c="'+esc(c)+'" role="button" tabindex="0"><b>'+byC[c]+'</b><span>'+(flag[c]||"")+" "+esc(c)+"</span><small>查看详情 ↓</small></div>";
 }).join("");
 
 $("schools").innerHTML=Object.keys(byS).sort(function(a,b){var A=byS[a].c,B=byS[b].c;if(A!==B)return CO.indexOf(A)-CO.indexOf(B);return rk(a)-rk(b)}).map(function(s){
- var r=byS[s].rows,hd="";if(byS[s].c!==lastC){lastC=byS[s].c;hd='<div class="upd" style="margin:14px 0 6px;font-weight:600">'+(flag[lastC]||"")+" "+esc(lastC)+" · "+byC[lastC]+" 枚</div>"}
+ var r=byS[s].rows,hd="";if(byS[s].c!==lastC){lastC=byS[s].c;hd='<div class="upd" id="sec'+CO.indexOf(lastC)+'" style="margin:14px 0 6px;font-weight:600">'+(flag[lastC]||"")+" "+esc(lastC)+" · "+byC[lastC]+" 枚</div>"}
  var li=r.map(function(o){
   var pk=o[1]+"|"+o[3],d=o[3]&&dupPairs[pk];
   return "<li>"+(o[3]?(d?'<span class="dup">'+esc(o[3])+"</span>":esc(o[3])):"专业待补充")+(o[5]?'<span class="tag" style="background:#BCC2CC">'+esc(o[5])+'</span>':"")+(isNew(o[4])?'<span class="tag">NEW</span>':"")+"</li>";
  }).join("");
- return hd+"<details><summary><span>"+(flag[byS[s].c]||"")+" "+lab(s)+"</span><i>"+r.length+" 枚</i></summary><ul>"+li+"</ul></details>";
+ return hd+"<details data-c=\""+esc(byS[s].c)+"\"><summary><span>"+(flag[byS[s].c]||"")+" "+lab(s)+"</span><i>"+r.length+" 枚</i></summary><ul>"+li+"</ul></details>";
 }).join("");
 
+document.querySelectorAll(".k").forEach(function(k){function go(){var c=k.getAttribute("data-c");document.querySelectorAll("details").forEach(function(d){d.open=d.getAttribute("data-c")===c});var t=document.getElementById("sec"+CO.indexOf(c));if(t)t.scrollIntoView({behavior:"smooth",block:"start"})}k.addEventListener("click",go);k.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})});
 var ms={};
 OFFERS.forEach(function(o){if(o[3])ms[o[3]]=1});
 EXTRA_MAJORS.forEach(function(m){ms[m]=1});
