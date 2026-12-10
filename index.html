@@ -30,6 +30,7 @@ details{background:var(--card);border:1px solid var(--bd);border-radius:12px;mar
 summary{cursor:pointer;padding:12px 14px;display:flex;justify-content:space-between;font-weight:600;list-style:none}
 summary::-webkit-details-marker{display:none}
 summary i{font-style:normal;color:var(--ac);white-space:nowrap;margin-left:10px;flex:none}
+.flat{background:var(--card);border:1px solid var(--bd);border-radius:12px;margin-bottom:8px}.fs{padding:12px 14px;display:flex;justify-content:space-between;font-weight:600}.fs i{font-style:normal;color:var(--ac);white-space:nowrap;margin-left:10px;flex:none}
 details ul{margin:0;padding:0 14px 12px 32px;font-size:14px;color:var(--mu)}
 .tag{display:inline-block;background:var(--lb);color:#2A3F54;font-size:10px;font-weight:700;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle}
 .dup{background:var(--warn);color:var(--warnt);border-radius:4px;padding:0 4px}
@@ -52,7 +53,7 @@ details ul{margin:0;padding:0 14px 12px 32px;font-size:14px;color:var(--mu)}
 <div id="schools"></div>
 <h2>📚 涵盖专业</h2>
 <div class="m" id="majors"></div>
-<p class="upd" style="margin-top:24px">排名来源：QS 世界大学排名 2027（2026年6月发布）；美国院校采用 U.S. News 2027 全美综合性大学排名。瑞士两所酒店管理院校采用 QS 世界大学学科排名（酒店与休闲管理）。</p>
+<p class="upd" style="margin-top:24px">排名来源：QS 世界大学排名 2027（2026年6月发布）；美国院校采用 U.S. News 2027 全美综合性大学排名。瑞士酒店管理院校采用 QS 世界大学学科排名 2026（酒店与休闲管理）；美国文理学院采用 U.S. News 全美文理学院排名。</p>
 </div>
 <script>
 /* ===== 每天只改这里 =====
@@ -79,6 +80,15 @@ OFFERS.push(["036","悉尼大学","澳大利亚","理学学士、动物与兽医
 OFFERS.push(["037","布里斯托大学","英国","数据科学",""]);
 OFFERS.push(["038","宾夕法尼亚州立大学","美国","商业分析与信息系统",""]);
 OFFERS.push(["049","爱丁堡大学","英国","心理学","2026-12-08"]);
+OFFERS.push(["058","埃默里大学","美国","","2026-12-10"]);
+OFFERS.push(["059","宾夕法尼亚州立大学","美国","统计学","2026-12-10"]);
+OFFERS.push(["051","EHL酒店管理学院（帕苏格校区）","瑞士","酒店管理","2026-12-10"]);
+OFFERS.push(["052","格里昂酒店管理学院","瑞士","酒店管理","2026-12-10"]);
+OFFERS.push(["053","理诺士国际酒店管理学院","瑞士","酒店管理","2026-12-10"]);
+OFFERS.push(["054","曼彻斯特大学","英国","生物医学科学","2026-12-10"]);
+OFFERS.push(["055","华威大学","英国","社会科学和数据科学","2026-12-10"]);
+OFFERS.push(["056","华威大学","英国","生物医学科学","2026-12-10"]);
+OFFERS.push(["057","瓦萨学院","美国","","2026-12-10"]);
 OFFERS.push(["050","悉尼大学","澳大利亚","工程学荣誉学士（电子工程）","2026-12-08","","ok"]);
 OFFERS.push(["048","曼彻斯特大学","英国","数学与统计学","2026-12-04","","ok"]);
 OFFERS.push(["045","爱丁堡大学","英国","商业管理","2026-12-04"]);
@@ -96,7 +106,7 @@ var INTERVIEWS=[["剑桥大学","英国","语言学","2026-11-18"],["帝国理�
 /* 已有但尚未对应到具体学校的专业（对应后可删掉，改写进上面的行） */
 var EXTRA_MAJORS=["生物医学学士","商科学士","工程学学士","商学学士","理科学士","心理学","物理","数字媒体","理学学士","数据科学","经济学","数字媒体与文化","管理学（国际商务经济方向）","生物医学科学","文学学士","数字媒体与传播","工程学荣誉学士（电子工程）","数学","统计与数据科学","机械工程","商业分析与信息系统","理学学士、动物与兽医生物科学学士（双专业）"];
 
-var INFO={"牛津大学":["University of Oxford","QS 4"],"爱丁堡大学":["The University of Edinburgh","QS 35"],"杜伦大学":["Durham University","QS 85"],"伦敦玛丽女王大学":["Queen Mary University of London","QS 103"],"伦敦大学学院":["University College London (UCL)","QS =8"],"墨尔本大学":["The University of Melbourne","QS =22"],"悉尼大学":["The University of Sydney","QS 28"],"蒙纳士大学":["Monash University","QS 31"],"澳大利亚国立大学":["Australian National University","QS 29"],"曼彻斯特大学":["The University of Manchester","QS =40"],"伦敦国王学院":["King's College London","QS 37"],"伯明翰大学":["University of Birmingham","QS =68"],"利兹大学":["University of Leeds","QS =77"],"谢菲尔德大学":["University of Sheffield","QS =82"],"布里斯托大学":["University of Bristol","QS 57"],"瑞士酒店管理学院":["Swiss Hotel Management School (SHMS)","QS 酒店管理学科 #4"],"瑞士恺撒里兹酒店管理大学":["Cesar Ritz Colleges Switzerland","QS 酒店管理学科 #5"],"宾夕法尼亚州立大学":["The Pennsylvania State University","U.S. News #55"],"剑桥大学":["University of Cambridge","QS 6"],"帝国理工学院":["Imperial College London","QS =2"]};
+var INFO={"埃默里大学":["Emory University","U.S. News #23"],"EHL酒店管理学院（帕苏格校区）":["EHL Hospitality Business School (Passugg Campus)","QS 酒店管理学科 #1"],"理诺士国际酒店管理学院":["Les Roches Global Hospitality Management Education","QS 酒店管理学科 #2"],"格里昂酒店管理学院":["Glion Institute of Higher Education","QS 酒店管理学科 #3"],"华威大学":["University of Warwick","QS =68"],"瓦萨学院":["Vassar College","U.S. News 文理学院 #12"],"牛津大学":["University of Oxford","QS 4"],"爱丁堡大学":["The University of Edinburgh","QS 35"],"杜伦大学":["Durham University","QS 85"],"伦敦玛丽女王大学":["Queen Mary University of London","QS 103"],"伦敦大学学院":["University College London (UCL)","QS =8"],"墨尔本大学":["The University of Melbourne","QS =22"],"悉尼大学":["The University of Sydney","QS 28"],"蒙纳士大学":["Monash University","QS 31"],"澳大利亚国立大学":["Australian National University","QS 29"],"曼彻斯特大学":["The University of Manchester","QS =40"],"伦敦国王学院":["King's College London","QS 37"],"伯明翰大学":["University of Birmingham","QS =68"],"利兹大学":["University of Leeds","QS =77"],"谢菲尔德大学":["University of Sheffield","QS =82"],"布里斯托大学":["University of Bristol","QS 57"],"瑞士酒店管理学院":["Swiss Hotel Management School (SHMS)","QS 酒店管理学科 #4"],"瑞士恺撒里兹酒店管理大学":["Cesar Ritz Colleges Switzerland","QS 酒店管理学科 #5"],"宾夕法尼亚州立大学":["The Pennsylvania State University","U.S. News #55"],"剑桥大学":["University of Cambridge","QS 6"],"帝国理工学院":["Imperial College London","QS =2"]};
 var CO=["英国","澳大利亚","瑞士","美国"],lastC="";
 function rk(s){var i=INFO[s],m=i&&/\d+/.exec(i[1]);return m?+m[0]:9999}
 function lab(s,inl){var i=INFO[s];if(!i)return esc(s);
@@ -139,10 +149,11 @@ $("countries").innerHTML=Object.keys(byC).sort(function(a,b){return CO.indexOf(a
 
 $("schools").innerHTML=Object.keys(byS).sort(function(a,b){var A=byS[a].c,B=byS[b].c;if(A!==B)return CO.indexOf(A)-CO.indexOf(B);return rk(a)-rk(b)}).map(function(s){
  var r=byS[s].rows,hd="";if(byS[s].c!==lastC){lastC=byS[s].c;hd='<div class="upd" id="sec'+CO.indexOf(lastC)+'" style="margin:14px 0 6px;font-weight:600">'+(flag[lastC]||"")+" "+esc(lastC)+" · "+byC[lastC]+" 枚</div>"}
- var li=r.map(function(o){
+ var li=r.filter(function(o){return o[3]}).map(function(o){
   var pk=o[1]+"|"+o[3],d=o[3]&&dupPairs[pk];
   return "<li>"+(o[3]?(d?'<span class="dup">'+esc(o[3])+"</span>":esc(o[3])):"专业待补充")+(o[5]?'<span class="tag" style="background:#BCC2CC">'+esc(o[5])+'</span>':"")+(isNew(o[4])?'<span class="tag">NEW</span>':"")+"</li>";
  }).join("");
+ if(!li)return hd+'<div class="flat" data-c="'+esc(byS[s].c)+'"><div class="fs"><span>'+(flag[byS[s].c]||"")+" "+lab(s)+'</span><i>'+r.length+" 枚</i></div></div>";
  return hd+"<details data-c=\""+esc(byS[s].c)+"\"><summary><span>"+(flag[byS[s].c]||"")+" "+lab(s)+"</span><i>"+r.length+" 枚</i></summary><ul>"+li+"</ul></details>";
 }).join("");
 
